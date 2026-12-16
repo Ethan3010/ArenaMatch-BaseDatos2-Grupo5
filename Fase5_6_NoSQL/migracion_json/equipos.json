@@ -1,0 +1,120 @@
+{
+    "equipos": [
+        {
+            "_id": 1,
+            "nombre": "Quito Titans",
+            "tag": "QTT",
+            "region": "LATAM Sur",
+            "estado": "Activo",
+            "videojuego": {
+                "nombre": "League of Legends",
+                "max_titulares": 5,
+                "max_suplentes": 2
+            },
+            "roster": [
+                {
+                    "usuario_id": 1,
+                    "gamertag": "EythanMid",
+                    "rol_equipo": "Capitan",
+                    "activo": true
+                },
+                {
+                    "usuario_id": 2,
+                    "gamertag": "MateoJungle",
+                    "rol_equipo": "Titular",
+                    "activo": true
+                }
+            ]
+        },
+        {
+            "_id": 2,
+            "nombre": "Andes Viper",
+            "tag": "AVP",
+            "region": "LATAM Sur",
+            "estado": "Activo",
+            "videojuego": {
+                "nombre": "League of Legends",
+                "max_titulares": 5,
+                "max_suplentes": 2
+            }
+        },
+        {
+            "_id": 3,
+            "nombre": "Shadow Strikers",
+            "tag": "SHD",
+            "region": "LATAM Norte",
+            "estado": "Activo",
+            "videojuego": {
+                "nombre": "Valorant",
+                "max_titulares": 5,
+                "max_suplentes": 2
+            },
+            "roster": [
+                {
+                    "usuario_id": 3,
+                    "gamertag": "NicoAim",
+                    "rol_equipo": "Capitan",
+                    "activo": true
+                },
+                {
+                    "usuario_id": 6,
+                    "gamertag": "ToxicShadow",
+                    "rol_equipo": "Titular",
+                    "activo": true
+                }
+            ]
+        },
+        {
+            "_id": 4,
+            "nombre": "Cyber Kondor",
+            "tag": "CKD",
+            "region": "LATAM Sur",
+            "estado": "Activo",
+            "videojuego": {
+                "nombre": "Valorant",
+                "max_titulares": 5,
+                "max_suplentes": 2
+            },
+            "roster": [
+                {
+                    "usuario_id": 4,
+                    "gamertag": "ValkyrieVal",
+                    "rol_equipo": "Capitan",
+                    "activo": true
+                }
+            ]
+        },
+        {
+            "_id": 5,
+            "nombre": "Pichincha United FC",
+            "tag": "PUFC",
+            "region": "Ecuador",
+            "estado": "Activo",
+            "videojuego": {
+                "nombre": "EA Sports FC",
+                "max_titulares": 1,
+                "max_suplentes": 1
+            },
+            "roster": [
+                {
+                    "usuario_id": 5,
+                    "gamertag": "KratosFC",
+                    "rol_equipo": "Capitan",
+                    "activo": true
+                }
+            ]
+        },
+        {
+            "_id": 6,
+            "nombre": "Guayas Strikers FC",
+            "tag": "GSFC",
+            "region": "Ecuador",
+            "estado": "Activo",
+            "videojuego": {
+                "nombre": "EA Sports FC",
+                "max_titulares": 1,
+                "max_suplentes": 1
+            }
+        }
+    ]
+}

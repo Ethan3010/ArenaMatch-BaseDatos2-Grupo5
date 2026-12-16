@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-dark text-white fw-bold">Partidas y Telemetría Polimórfica (MongoDB + $lookup)</div>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-secondary">
+                        <tr>
+                            <th>ID</th>
+                            <th>Torneo / Juego</th>
+                            <th>Enfrentamiento</th>
+                            <th>Marcador</th>
+                            <th>Telemetría JSON</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for p in partidas %}
+                        <tr>
+                            <td>{{ p._id }}</td>
+                            <td><strong>{{ p.torneo }}</strong><br><small class="text-muted">{{ p.videojuego }}</small></td>
+                            <td>{{ p.equipo_local }} vs {{ p.equipo_visitante }}</td>
+                            <td class="fw-bold">{{ p.marcador_local }} - {{ p.marcador_visitante }}</td>
+                            <td>
+                                {% if p.telemetria %}
+                                    <code class="small">{{ p.telemetria }}</code>
+                                {% else %}
+                                    <span class="badge bg-warning text-dark">Sin telemetría (Programada)</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-header bg-success text-white fw-bold">Ranking LoL (Agregación RNN-02)</div>
+            <div class="card-body p-0">
+                <table class="table table-sm mb-0">
+                    <thead>
+                        <tr><th>Gamertag</th><th>Kills</th><th>Assists</th><th>Oro Prom.</th></tr>
+                    </thead>
+                    <tbody>
+                        {% for r in ranking %}
+                        <tr>
+                            <td class="fw-bold">{{ r._id }}</td>
+                            <td>{{ r.kills }}</td>
+                            <td>{{ r.assists }}</td>
+                            <td>{{ r.oro_promedio|round(0)|int }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-dark text-white fw-bold">Actualizar Telemetría LoL (RNN-01)</div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('analitica') }}">
+                    <div class="mb-2">
+                        <label class="form-label small fw-bold">ID Partida Confirmada</label>
+                        <input type="number" name="partida_id" value="1" class="form-control form-control-sm" required>
+                    </div>
+                    <div class="row g-2 mb-2">
+                        <div class="col-6"><label class="form-label small">Torres Local</label><input type="number" name="torres_local" value="9" class="form-control form-control-sm" required></div>
+                        <div class="col-6"><label class="form-label small">Torres Vis.</label><input type="number" name="torres_visitante" value="4" class="form-control form-control-sm" required></div>
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-6"><label class="form-label small">Dragones Local</label><input type="number" name="dragones_local" value="4" class="form-control form-control-sm" required></div>
+                        <div class="col-6"><label class="form-label small">Dragones Vis.</label><input type="number" name="dragones_visitante" value="1" class="form-control form-control-sm" required></div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-sm w-100">Guardar en MongoDB</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

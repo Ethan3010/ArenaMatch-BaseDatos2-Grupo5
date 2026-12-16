@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-dark text-white fw-bold">Inscribir Equipo en Torneo</div>
+            <div class="card-body">
+                <p class="small text-muted">
+                    Valida automáticamente la regla <strong>RN-15</strong>: bloquea la inscripción si algún jugador
+                    activo del equipo tiene una sanción vigente.
+                </p>
+                <form action="{{ url_for('inscripciones') }}" method="POST">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Torneo</label>
+                        <select name="torneo_id" class="form-select" required>
+                            {% for t in torneos %}
+                                <option value="{{ t.TorneoID }}">{{ t.Nombre }} ({{ t.Estado }})</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Equipo</label>
+                        <select name="equipo_id" class="form-select" required>
+                            {% for eq in equipos %}
+                                <option value="{{ eq.EquipoID }}">[{{ eq.Tag }}] {{ eq.Nombre }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100 fw-bold">Inscribir Equipo</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-8">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-white fw-bold">Inscripciones Confirmadas</div>
+            <div class="table-responsive">
+                <table class="table table-striped mb-0">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Torneo</th>
+                            <th>Tag</th>
+                            <th>Equipo</th>
+                            <th>Fecha Inscripción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for i in inscripciones %}
+                        <tr>
+                            <td>{{ i.InscripcionID }}</td>
+                            <td>{{ i.Torneo }}</td>
+                            <td><span class="badge bg-info text-dark">{{ i.Tag }}</span></td>
+                            <td>{{ i.Equipo }}</td>
+                            <td>{{ i.FechaInscripcion }}</td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="5" class="text-center text-muted py-3">Sin inscripciones registradas.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

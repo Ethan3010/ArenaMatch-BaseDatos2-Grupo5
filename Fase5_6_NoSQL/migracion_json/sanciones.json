@@ -1,0 +1,14 @@
+{
+    "sanciones": [
+        {
+            "_id": 1,
+            "usuario_id": 6,
+            "gamertag": "ToxicShadow",
+            "tipo_sancion": "Suspension temporal",
+            "motivo": "Comportamiento antideportivo en sala oficial",
+            "fecha_inicio": "2026-12-01",
+            "fecha_fin": "2026-12-20",
+            "activa": true
+        }
+    ]
+}

@@ -1,0 +1,68 @@
+{
+    "usuarios": [
+        {
+            "_id": 1,
+            "gamertag": "EythanMid",
+            "correo": "eythan@arenamatch.gg",
+            "fecha_nacimiento": "2002-05-09",
+            "rol": "Jugador",
+            "estado": "Activa"
+        },
+        {
+            "_id": 2,
+            "gamertag": "MateoJungle",
+            "correo": "mateo@arenamatch.gg",
+            "fecha_nacimiento": "2001-08-14",
+            "rol": "Jugador",
+            "estado": "Activa"
+        },
+        {
+            "_id": 3,
+            "gamertag": "NicoAim",
+            "correo": "nicolas@arenamatch.gg",
+            "fecha_nacimiento": "2003-02-20",
+            "rol": "Jugador",
+            "estado": "Activa"
+        },
+        {
+            "_id": 4,
+            "gamertag": "ValkyrieVal",
+            "correo": "valeria@arenamatch.gg",
+            "fecha_nacimiento": "2000-11-30",
+            "rol": "Jugador",
+            "estado": "Activa"
+        },
+        {
+            "_id": 5,
+            "gamertag": "KratosFC",
+            "correo": "carlos@arenamatch.gg",
+            "fecha_nacimiento": "1999-04-12",
+            "rol": "Jugador",
+            "estado": "Activa"
+        },
+        {
+            "_id": 6,
+            "gamertag": "ToxicShadow",
+            "correo": "shadow@arenamatch.gg",
+            "fecha_nacimiento": "2004-07-19",
+            "rol": "Jugador",
+            "estado": "Suspendida"
+        },
+        {
+            "_id": 7,
+            "gamertag": "RefAndres",
+            "correo": "andres.ref@arenamatch.gg",
+            "fecha_nacimiento": "1995-03-10",
+            "rol": "Arbitro",
+            "estado": "Activa"
+        },
+        {
+            "_id": 8,
+            "gamertag": "AdminOswaldo",
+            "correo": "admin@arenamatch.gg",
+            "fecha_nacimiento": "1990-01-15",
+            "rol": "Administrador",
+            "estado": "Activa"
+        }
+    ]
+}

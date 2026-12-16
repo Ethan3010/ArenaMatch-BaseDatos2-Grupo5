@@ -1,0 +1,40 @@
+{
+    "partidas": [
+        {
+            "_id": 1,
+            "torneo_id": 1,
+            "videojuego": "League of Legends",
+            "fase": "Grupos",
+            "equipo_local_id": 1,
+            "equipo_visitante_id": 2,
+            "formato": "BO3",
+            "marcador_local": 2,
+            "marcador_visitante": 1,
+            "estado_partida": "Confirmada"
+        },
+        {
+            "_id": 2,
+            "torneo_id": 3,
+            "videojuego": "EA Sports FC",
+            "fase": "Eliminatorias",
+            "equipo_local_id": 5,
+            "equipo_visitante_id": 6,
+            "formato": "BO1",
+            "marcador_local": 3,
+            "marcador_visitante": 2,
+            "estado_partida": "Confirmada"
+        },
+        {
+            "_id": 3,
+            "torneo_id": 1,
+            "videojuego": "League of Legends",
+            "fase": "Eliminatorias",
+            "equipo_local_id": 2,
+            "equipo_visitante_id": 1,
+            "formato": "BO5",
+            "marcador_local": 3,
+            "marcador_visitante": 1,
+            "estado_partida": "Confirmada"
+        }
+    ]
+}

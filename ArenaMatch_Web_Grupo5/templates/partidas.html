@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="row g-4">
+    <div class="col-12">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-dark text-white fw-bold">Partidas y Registro de Resultados</div>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Torneo</th>
+                            <th>Fase</th>
+                            <th>Enfrentamiento</th>
+                            <th>Formato</th>
+                            <th>Marcador</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for p in partidas %}
+                        <tr>
+                            <td>{{ p.PartidaID }}</td>
+                            <td>{{ p.Torneo }}</td>
+                            <td>{{ p.Fase }}</td>
+                            <td class="fw-semibold">{{ p.Local }} vs {{ p.Visitante }}</td>
+                            <td><span class="badge bg-secondary">{{ p.Formato }}</span></td>
+                            <td class="fw-bold">{{ p.MarcadorLocal }} - {{ p.MarcadorVisitante }}</td>
+                            <td>
+                                <span class="badge {{ 'bg-success' if p.EstadoPartida == 'Confirmada' else 'bg-warning text-dark' }}">
+                                    {{ p.EstadoPartida }}
+                                </span>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-secondary text-white fw-bold">Bitácora de Auditoría Automática (Trigger SQL Server)</div>
+            <div class="table-responsive">
+                <table class="table table-sm table-striped mb-0">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Tabla</th>
+                            <th>Acción</th>
+                            <th>Detalle</th>
+                            <th>Usuario BD</th>
+                            <th>Fecha y Hora</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for a in auditoria %}
+                        <tr>
+                            <td>{{ a.AuditoriaID }}</td>
+                            <td><code>{{ a.TablaAfectada }}</code></td>
+                            <td><span class="badge bg-dark">{{ a.Accion }}</span></td>
+                            <td>{{ a.Detalle }}</td>
+                            <td>{{ a.UsuarioBD }}</td>
+                            <td>{{ a.FechaHora }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

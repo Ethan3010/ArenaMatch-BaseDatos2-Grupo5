@@ -1,0 +1,53 @@
+{
+    "torneos": [
+        {
+            "_id": 1,
+            "nombre": "Copa Mitad del Mundo LoL 2026",
+            "videojuego": "League of Legends",
+            "fecha_inicio": "2026-12-15",
+            "fecha_fin": "2026-12-22",
+            "cupo_maximo": 8,
+            "estado": "Inscripciones Abiertas",
+            "inscripciones": [
+                {
+                    "equipo_id": 1,
+                    "nombre_equipo": "Quito Titans",
+                    "tag": "QTT",
+                    "fecha_inscripcion": "2026-12-11T18:06:28.707"
+                },
+                {
+                    "equipo_id": 2,
+                    "nombre_equipo": "Andes Viper",
+                    "tag": "AVP",
+                    "fecha_inscripcion": "2026-12-11T18:06:28.707"
+                }
+            ]
+        },
+        {
+            "_id": 2,
+            "nombre": "Valorant Masters Quito",
+            "videojuego": "Valorant",
+            "fecha_inicio": "2026-12-18",
+            "fecha_fin": "2026-12-28",
+            "cupo_maximo": 8,
+            "estado": "Inscripciones Abiertas",
+            "inscripciones": [
+                {
+                    "equipo_id": 4,
+                    "nombre_equipo": "Cyber Kondor",
+                    "tag": "CKD",
+                    "fecha_inscripcion": "2026-12-11T18:06:28.710"
+                }
+            ]
+        },
+        {
+            "_id": 3,
+            "nombre": "Liga Nacional EA Sports FC",
+            "videojuego": "EA Sports FC",
+            "fecha_inicio": "2026-12-01",
+            "fecha_fin": "2026-12-10",
+            "cupo_maximo": 16,
+            "estado": "En Curso"
+        }
+    ]
+}

@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="row g-4">
+    <!-- FORMULARIO CREATE -->
+    <div class="col-lg-4">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-dark text-white fw-bold">+ Registrar Nuevo Equipo</div>
+            <div class="card-body">
+                <form action="{{ url_for('crear_equipo') }}" method="POST">
+                    <div class="mb-2">
+                        <label class="form-label small fw-bold">Nombre del Equipo</label>
+                        <input type="text" name="nombre" class="form-control" placeholder="Ej: Cotopaxi Esports" required>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label small fw-bold">Tag (Máx. 10 caracteres)</label>
+                        <input type="text" name="tag" maxlength="10" class="form-control" placeholder="Ej: CTX" required>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label small fw-bold">Videojuego Oficial</label>
+                        <select name="videojuego_id" class="form-select" required>
+                            {% for v in videojuegos %}
+                                <option value="{{ v.VideojuegoID }}">{{ v.Nombre }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Región</label>
+                        <input type="text" name="region" class="form-control" placeholder="Ej: LATAM Sur" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 fw-semibold">Guardar Equipo</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- TABLA READ / UPDATE / DELETE -->
+    <div class="col-lg-8">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <span class="fw-bold">Equipos Registrados en Arena-Match</span>
+                <span class="badge bg-secondary">{{ equipos|length }} equipos</span>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Tag</th>
+                            <th>Nombre</th>
+                            <th>Videojuego</th>
+                            <th>Región</th>
+                            <th>Estado</th>
+                            <th class="text-center">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for e in equipos %}
+                        <tr>
+                            <td>{{ e.EquipoID }}</td>
+                            <td><span class="badge bg-warning text-dark">{{ e.Tag }}</span></td>
+                            <td class="fw-semibold">{{ e.Nombre }}</td>
+                            <td>{{ e.Videojuego }}</td>
+                            <td>{{ e.Region }}</td>
+                            <td>
+                                <span class="badge {{ 'bg-success' if e.Estado == 'Activo' else 'bg-secondary' }}">
+                                    {{ e.Estado }}
+                                </span>
+                            </td>
+                            <td class="text-center">
+                                <button type="button" class="btn btn-sm btn-warning"
+                                        data-bs-toggle="modal" data-bs-target="#modalEditar{{ e.EquipoID }}">
+                                    Editar
+                                </button>
+                                <form action="{{ url_for('eliminar_equipo', equipo_id=e.EquipoID) }}"
+                                      method="POST" class="d-inline form-eliminar">
+                                    <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+                                </form>
+                            </td>
+                        </tr>
+
+                        <!-- MODAL UPDATE -->
+                        <div class="modal fade" id="modalEditar{{ e.EquipoID }}" tabindex="-1">
+                            <div class="modal-dialog">
+                                <div class="modal-content">
+                                    <form action="{{ url_for('editar_equipo', equipo_id=e.EquipoID) }}" method="POST">
+                                        <div class="modal-header bg-dark text-white">
+                                            <h5 class="modal-title">Editar Equipo #{{ e.EquipoID }}</h5>
+                                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                                        </div>
+                                        <div class="modal-body">
+                                            <div class="mb-2">
+                                                <label class="form-label">Nombre</label>
+                                                <input type="text" name="nombre" class="form-control" value="{{ e.Nombre }}" required>
+                                            </div>
+                                            <div class="mb-2">
+                                                <label class="form-label">Tag</label>
+                                                <input type="text" name="tag" maxlength="10" class="form-control" value="{{ e.Tag }}" required>
+                                            </div>
+                                            <div class="mb-2">
+                                                <label class="form-label">Videojuego</label>
+                                                <select name="videojuego_id" class="form-select" required>
+                                                    {% for v in videojuegos %}
+                                                        <option value="{{ v.VideojuegoID }}" {{ 'selected' if v.VideojuegoID == e.VideojuegoID else '' }}>
+                                                            {{ v.Nombre }}
+                                                        </option>
+                                                    {% endfor %}
+                                                </select>
+                                            </div>
+                                            <div class="mb-2">
+                                                <label class="form-label">Región</label>
+                                                <input type="text" name="region" class="form-control" value="{{ e.Region }}" required>
+                                            </div>
+                                            <div class="mb-2">
+                                                <label class="form-label">Estado</label>
+                                                <select name="estado" class="form-select">
+                                                    <option value="Activo" {{ 'selected' if e.Estado == 'Activo' else '' }}>Activo</option>
+                                                    <option value="Inactivo" {{ 'selected' if e.Estado == 'Inactivo' else '' }}>Inactivo</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                                            <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        {% else %}
+                        <tr><td colspan="7" class="text-center text-muted py-4">No hay equipos registrados.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
